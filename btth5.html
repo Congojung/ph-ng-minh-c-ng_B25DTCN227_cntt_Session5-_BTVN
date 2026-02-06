@@ -1,0 +1,77 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample HTML Document</title>
+    <script>let books = ["Nha Gia Kim", "Dac Nhan Tam", "Tuan Lam Viec 4 Gio"];
+let choice = -1;
+
+while (choice !== 0) {
+    choice = parseInt(
+        prompt(
+            "=== THƯ VIỆN KHOA HỌC ===\n\n" +
+            "1. Xem danh sách\n" +
+            "2. Thêm sách\n" +
+            "3. Mượn sách (Xóa)\n" +
+            "4. Cập nhật tên sách\n" +
+            "5. Sắp xếp kệ\n" +
+            "0. Thoát\n\n" +
+            "Bạn chọn:"
+        )
+    );
+
+    if (choice === 1) {
+        let output = "=> Danh sách hiện tại (" + books.length + " cuốn):\n";
+        for (let i = 0; i < books.length; i++) {
+            output += (i + 1) + ". " + books[i] + "\n";
+        }
+        alert(output);
+    }
+
+    if (choice === 2) {
+        let newBook = prompt("Nhập tên sách mới:");
+        if (newBook && newBook.trim() !== "") {
+            books.push(newBook);
+            alert("Đã thêm thành công!");
+        }
+    }
+
+    if (choice === 3) {
+        let borrowBook = prompt("Nhập tên sách muốn mượn:");
+        let index = books.indexOf(borrowBook);
+
+        if (index === -1) {
+            alert("Lỗi: Không tìm thấy sách " + borrowBook + "!");
+        } else {
+            books.splice(index, 1);
+            alert("Đã cho mượn cuốn '" + borrowBook + "'.");
+        }
+    }
+
+    if (choice === 4) {
+        let oldName = prompt("Nhập tên sách cũ:");
+        let index = books.indexOf(oldName);
+
+        if (index === -1) {
+            alert("Không tìm thấy sách cần sửa!");
+        } else {
+            let newName = prompt("Nhập tên sách mới:");
+            if (newName && newName.trim() !== "") {
+                books[index] = newName;
+                alert("Đã cập nhật tên sách!");
+            }
+        }
+    }
+
+    if (choice === 5) {
+        books.sort();
+        let output = "Danh sách sau khi sắp xếp A-Z:\n";
+        for (let i = 0; i < books.length; i++) {
+            output += (i + 1) + ". " + books[i] + "\n";
+        }
+        alert(output);
+    }
+}
+</script>
+</head>

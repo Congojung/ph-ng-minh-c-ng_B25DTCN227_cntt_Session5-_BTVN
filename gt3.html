@@ -1,0 +1,49 @@
+<!Doctype html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>let bookIds = [];
+let bookNames = [];
+let inventoryQuantity = [];
+
+let soLuong = parseInt(prompt("Có bao nhiêu loại sách cần kiểm tra bổ sung hôm nay?"));
+
+for (let i = 0; i < soLuong; i++) {
+    let maSach = prompt("Nhập mã sách:");
+    let tenSach = prompt("Nhập tên sách:");
+    let soLuongTon = parseInt(prompt("Nhập số lượng tồn kho hiện tại:"));
+
+    bookIds.push(maSach);
+    bookNames.push(tenSach);
+    inventoryQuantity.push(soLuongTon);
+}
+
+console.log("Tổng số loại sách đang kiểm tra: " + bookIds.length);
+
+let demThap = 0;
+for (let i = 0; i < inventoryQuantity.length; i++) {
+    if (inventoryQuantity[i] < 5) {
+        demThap++;
+    }
+}
+console.log("Số sách có tồn kho < 5 bản: " + demThap + " loại");
+
+console.log("Các mã sách đã hết hàng (0 bản):");
+for (let i = 0; i < inventoryQuantity.length; i++) {
+    if (inventoryQuantity[i] === 0) {
+        console.log(bookIds[i]);
+    }
+}
+
+console.log("Danh sách sách cần xem xét bổ sung (" + bookIds.length + " loại):");
+for (let i = 0; i < bookIds.length; i++) {
+    console.log(
+        (i + 1) + ". Mã: " + bookIds[i] +
+        " - Tên: " + bookNames[i] +
+        " - Còn: " + inventoryQuantity[i] + " bản"
+    );
+}
+</script>
+</head>
